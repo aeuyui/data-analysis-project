@@ -16,6 +16,8 @@ LLM을 활용한 데이터 분석 (2026-2) 학기 프로젝트 | 혁신공유학
 | 2차 데이터·전처리·EDA | 완료 | [02_data-eda/02_data-eda.md](02_data-eda/02_data-eda.md) |
 | 분석·모델링·검증 | 완료 | [03_analysis-modeling/03_analysis-modeling.md](03_analysis-modeling/03_analysis-modeling.md) |
 | 1차 피드백 추가 점검 | 완료 | [03_analysis-modeling/feedback_checks.md](03_analysis-modeling/feedback_checks.md) |
+| 핵심 결과 재현 | 완료 (63개 항목 중 62개 일치, 1개는 보고서 반올림 오류) | [09_reproduce_results.ipynb](09_reproduce_results.ipynb) |
+| 추가 분석 (다른 방법으로 검증·확장) | 완료 | [10_additional_analysis.ipynb](10_additional_analysis.ipynb) |
 | 중간 보고서 (2차 발표 대체) | 11월 29일 제출 | [02_data-eda/02_midterm_report.pdf](02_data-eda/02_midterm_report.pdf) |
 | 최종 보고서 (3차) | 12월 6일 제출 예정 | `04_final/` |
 
@@ -70,22 +72,23 @@ data-analysis-project/
 ├─ requirements.txt
 ├─ common.py                       공통 설정 (경로, 공휴일, 첨두 시간대, 그래프 스타일)
 ├─ 00_merge_raw.py ~ 08_feedback_checks.py
+├─ 09_reproduce_results.ipynb     핵심 결과 재현 (data/agg만 사용)
+├─ 10_additional_analysis.ipynb   추가 분석 (data/agg만 사용)
 ├─ 01_proposal/                    1차 기획서
 ├─ 02_data-eda/                    2차 문서, 중간 보고서, 통합·품질·전처리·EDA 보고서, 그래프
 │  ├─ check_tables/                품질 점검·대여소 통일 상세표
 │  └─ figures/
 ├─ 03_analysis-modeling/           분석 문서, 질문 1~3 보고서, 피드백 점검, 그래프
 │  └─ figures/
-├─ 04_final/                       최종 보고서 (예정)
+├─ 04_final/                       최종 보고서, 추가 분석 그래프(figures/)
 ├─ docs/
 │  └─ preprocessing_decisions.md   전처리 결정 기록, 생성형 AI 검증 사례
-├─ data/
-│  ├─ raw/                         TfL 원자료 (저장소에 올리지 않음)
-│  ├─ interim/                     형식 통일 parquet (올리지 않음)
-│  ├─ processed/                   분석 데이터 (올리지 않음)
-│  ├─ external/                    공휴일 목록
-│  └─ agg/                         집계 테이블·결과표 (분석·앱에서 사용)
-└─ app/                            Streamlit 앱 (예정)
+└─ data/
+   ├─ raw/                         TfL 원자료 (저장소에 올리지 않음)
+   ├─ interim/                     형식 통일 parquet (올리지 않음)
+   ├─ processed/                   분석 데이터 (올리지 않음)
+   ├─ external/                    공휴일 목록
+   └─ agg/                         집계 테이블·결과표 (분석·Notebook에서 사용)
 ```
 
 ---
@@ -117,10 +120,13 @@ pip install -r requirements.txt
 | 6 | `06_q2_imbalance.py` | 질문 2: 시간대별 불균형 (5 결과 사용) | `q2_report.md`, `data/agg/station_imbalance.csv` |
 | 7 | `07_q3_duration_model.py` | 질문 3: 대여 시간 모델 비교 (5 결과 사용) | `q3_report.md`, `q3_metrics.csv` |
 | 8 | `08_feedback_checks.py` | 1차 피드백 추가 점검 (5 결과 사용) | `feedback_checks.md`, `data/agg/station_summary.csv` |
+| 9 | `09_reproduce_results.ipynb` | 보고서 핵심 수치를 집계 테이블만으로 다시 계산해 대조 | Notebook 안의 대조표 |
+| 10 | `10_additional_analysis.ipynb` | 일별 회귀, PCA·다른 군집 방법·부트스트랩, 누적 순유입, OD 커뮤니티·왕복 대칭성, 대여 시간 분위수 | `04_final/figures/add_*.png` |
 
 - 경로는 각 스크립트 파일 위치를 기준으로 계산하므로 프로젝트 폴더 바로 아래에 두고 실행한다.
 - 각 단계는 읽은 행 수, 저장한 행 수, 집계 합계를 자동으로 검산해 보고서에 기록한다.
 - 0~3단계는 원자료 전체를 읽으므로 시간이 걸린다. 4단계 이후는 `data/agg`와 `data/processed`를 사용한다.
+- **09·10 Notebook은 저장소에 있는 `data/agg`만 사용**하므로 원자료 없이 바로 실행된다 (`pip install -r requirements.txt` 후 프로젝트 폴더에서 Jupyter로 열기).
 
 ---
 

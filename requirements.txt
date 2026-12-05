@@ -5,3 +5,6 @@ openpyxl
 tabulate
 matplotlib
 scikit-learn
+statsmodels
+networkx
+jupyter
