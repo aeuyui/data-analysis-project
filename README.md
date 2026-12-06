@@ -19,7 +19,7 @@ LLM을 활용한 데이터 분석 (2026-2) 학기 프로젝트 | 혁신공유학
 | 핵심 결과 재현 | 완료 (63개 항목 중 62개 일치, 1개는 보고서 반올림 오류) | [09_reproduce_results.ipynb](09_reproduce_results.ipynb) |
 | 추가 분석 (다른 방법으로 검증·확장) | 완료 | [10_additional_analysis.ipynb](10_additional_analysis.ipynb) |
 | 중간 보고서 (2차 발표 대체) | 11월 29일 제출 | [02_data-eda/02_midterm_report.pdf](02_data-eda/02_midterm_report.pdf) |
-| 최종 보고서 (3차) | 12월 6일 제출 예정 | `04_final/` |
+| 최종 보고서 (3차) | 12월 6일 제출 | [04_final/04_final_report.pdf](04_final/04_final_report.pdf) |
 
 ---
 
